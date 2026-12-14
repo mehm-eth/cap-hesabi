@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<!-- saved from url=(0089)file:///C:/Users/yasboya2/Downloads/Telegram%20Desktop/CAPHESABI_IPHONE_SECURE%20(1).html -->
+<html lang="tr"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+<meta name="theme-color" content="#1e3a5f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Çap Hesabı">
+<meta name="format-detection" content="telephone=no">
+<title>Çaptan Ağırlık Hesabı</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --primary: #1e3a5f;
+    --accent: #2563eb;
+    --active-green: #16a34a;
+    --input-bg: #fffdf0;
+    --input-border: #d97706;
+    --result-bg: #eff6ff;
+    --text: #0f172a;
+    --muted: #475569;
+  }
+  * {
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background: var(--bg);
+    color: var(--text);
+  }
+  body {
+    padding: env(safe-area-inset-top, 10px) 12px env(safe-area-inset-bottom, 16px) 12px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+  }
+  .container {
+    width: 100%;
+    max-width: 480px;
+    background: var(--card);
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    overflow: hidden;
+    margin-top: 2px;
+  }
+  .header {
+    background: var(--primary);
+    color: #fff;
+    padding: 15px 14px;
+    text-align: center;
+  }
+  .header h1 {
+    margin: 0;
+    font-size: 20px;
+    letter-spacing: 0.5px;
+  }
+  .content {
+    padding: 15px;
+  }
+  .result-box {
+    background: var(--result-bg);
+    border: 3px solid var(--accent);
+    border-radius: 16px;
+    padding: 13px 14px;
+    text-align: center;
+    margin-bottom: 15px;
+  }
+  .result-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--primary);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .result-value {
+    font-size: 38px;
+    font-weight: 800;
+    color: var(--primary);
+    line-height: 1.1;
+  }
+  .result-unit {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .result-sub {
+    margin-top: 5px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .field {
+    margin-bottom: 14px;
+  }
+  .field label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--text);
+  }
+  .label-hint {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .field > input {
+    width: 100%;
+    height: 54px;
+    font-size: 25px;
+    font-weight: 700;
+    text-align: center;
+    color: var(--primary);
+    background: var(--input-bg);
+    border: 2.5px solid var(--input-border);
+    border-radius: 14px;
+    padding: 6px 12px;
+    outline: none;
+    transition: all 0.15s ease;
+  }
+  .field > input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+  }
+  /* Bobin Tipi (Boyalı / Astar Boyalı / Ham) 3'lü Buton */
+  .type-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .type-btn {
+    padding: 10px 4px;
+    min-height: 54px;
+    background: #f8fafc;
+    color: var(--primary);
+    border: 2.5px solid #cbd5e1;
+    border-radius: 14px;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-appearance: none;
+    appearance: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s ease;
+    user-select: none;
+  }
+  .type-btn .t-title {
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.15;
+  }
+  .type-btn .t-sub {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .type-btn:active {
+    transform: scale(0.97);
+  }
+  /* İçinde - ve + olan giriş kutusu */
+  .input-stepper-box {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 54px;
+    background: var(--input-bg);
+    border: 2.5px solid var(--input-border);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: all 0.15s ease;
+  }
+  .input-stepper-box:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+  }
+  .input-stepper-box input {
+    flex: 1;
+    width: 100%;
+    height: 100%;
+    font-size: 25px;
+    font-weight: 700;
+    text-align: center;
+    color: var(--primary);
+    background: transparent;
+    border: none;
+    padding: 6px 4px;
+    outline: none;
+    min-width: 0;
+  }
+  .inner-step-btn {
+    width: 60px;
+    height: 100%;
+    flex-shrink: 0;
+    font-size: 26px;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--primary);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.12s ease, transform 0.1s ease;
+  }
+  .inner-step-btn:active {
+    background: rgba(217, 119, 6, 0.15);
+    transform: scale(0.94);
+  }
+  .preset-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 7px;
+  }
+  .preset-btn {
+    flex: 1;
+    padding: 10px 6px;
+    font-size: 15px;
+    font-weight: 700;
+    background: #e2e8f0;
+    color: var(--text);
+    border: 2.5px solid transparent;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    user-select: none;
+  }
+  .preset-btn:active {
+    background: #cbd5e1;
+    transform: scale(0.98);
+  }
+  .step-btn {
+    font-size: 23px;
+    font-weight: 800;
+    line-height: 1;
+    background: #dbeafe;
+    color: var(--primary);
+  }
+  .step-btn:active {
+    background: #bfdbfe;
+  }
+  .genislik-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .gen-choice {
+    height: 52px;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--primary);
+    background: #f8fafc;
+    border: 3px solid #cbd5e1;
+    border-radius: 14px;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-appearance: none;
+    appearance: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s ease;
+  }
+  /* Aktif seçim için kalın yeşil çerçeve vurgusu */
+  .active-selection {
+    border: 4px solid var(--active-green) !important;
+    background: #f0fdf4 !important;
+    box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.22) !important;
+    color: #14532d !important;
+  }
+  .active-selection .t-sub {
+    color: #15803d !important;
+  }
+  .preset-btn.active-selection {
+    border: 3.5px solid var(--active-green) !important;
+    background: #dcfce7 !important;
+    box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.2) !important;
+  }
+  .reset-btn {
+    width: 100%;
+    margin-top: 6px;
+    padding: 13px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    background: var(--primary);
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+  }
+  .reset-btn:active {
+    opacity: 0.9;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>ÇAPTAN AĞIRLIK HESABI</h1>
+  </div>
+  <div class="content">
+    <div class="result-box">
+      <div class="result-label">Hesaplanan Ağırlık (<span id="seciliTipEtiket">Boyalı</span>)</div>
+      <div class="result-value" aria-live="polite" aria-atomic="true"><span id="agirlik">2.817,42</span> <span class="result-unit">kg</span></div>
+      <div class="result-sub" id="katsayiBilgi">Sarım / Kaplama Doluluk Faktörü: %95,5</div>
+      <div class="result-sub" id="hesapHata" role="alert" style="color:#b91c1c;display:none"></div>
+    </div>
+
+    <!-- YÜZEY / BOBİN TİPİ SEÇİMİ -->
+    <div class="field">
+      <label><span>Bobin Yüzey Tipi</span><span class="label-hint">Doluluk Payı</span></label>
+      <div class="type-grid">
+        <button type="button" class="type-btn active-selection" id="btnTipBoyali" data-action="tip" data-value="boyali">
+          <span class="t-title">Boyalı</span>
+          <span class="t-sub">%95,5</span>
+        </button>
+        <button type="button" class="type-btn" id="btnTipAstar" data-action="tip" data-value="astar">
+          <span class="t-title">Astar Boyalı</span>
+          <span class="t-sub">%97,3</span>
+        </button>
+        <button type="button" class="type-btn" id="btnTipHam" data-action="tip" data-value="ham">
+          <span class="t-title">Ham</span>
+          <span class="t-sub">%99,0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- KOR ÇAPI (DIŞTAN DIŞA) -->
+    <div class="field">
+      <label for="icCap"><span>Kor Çapı (Dıştan Dışa)</span><span>(mm)</span></label>
+      <input type="text" inputmode="decimal" autocomplete="off" id="icCap" value="540" data-input="ic">
+      <div class="preset-row">
+        <button type="button" class="preset-btn step-btn" data-action="step-ic" data-value="-1" aria-label="Kor çapını azalt">−</button>
+        <button type="button" class="preset-btn active-selection" id="btnIc540" data-action="ic-preset" data-value="540">540 mm (508 İç)</button>
+        <button type="button" class="preset-btn step-btn" data-action="step-ic" data-value="1" aria-label="Kor çapını artır">+</button>
+      </div>
+    </div>
+
+    <!-- DIŞ ÇAP -->
+    <div class="field">
+      <label for="disCap"><span>Dış Çap</span><span>(mm)</span></label>
+      <div class="input-stepper-box">
+        <button type="button" class="inner-step-btn" data-action="step-dis" data-value="-1" aria-label="Dış çapı azalt">−</button>
+        <input type="text" inputmode="decimal" autocomplete="off" id="disCap" value="1100" data-input="dis">
+        <button type="button" class="inner-step-btn" data-action="step-dis" data-value="1" aria-label="Dış çapı artır">+</button>
+      </div>
+    </div>
+
+    <!-- GENİŞLİK -->
+    <div class="field">
+      <label for="genislik"><span>Genişlik</span><span>(mm)</span></label>
+      <div class="genislik-split">
+        <button type="button" class="gen-choice" id="btnGen1255" data-action="gen-preset" data-value="1255">1255 mm</button>
+        <button type="button" class="gen-choice active-selection" id="btnGen1510" data-action="gen-preset" data-value="1510">1510 mm</button>
+      </div>
+      <div class="input-stepper-box" id="genislikBox">
+        <button type="button" class="inner-step-btn" data-action="step-gen" data-value="-1" aria-label="Genişliği azalt">−</button>
+        <input type="text" inputmode="decimal" autocomplete="off" id="genislik" value="1510" placeholder="Özel ölçü yazın..." data-input="gen">
+        <button type="button" class="inner-step-btn" data-action="step-gen" data-value="1" aria-label="Genişliği artır">+</button>
+      </div>
+    </div>
+
+    <button type="button" class="reset-btn" data-action="reset">Varsayılan Değerlere Dön</button>
+  </div>
+</div>
+
+<script>
+  const ALUMINYUM_YOGUNLUK = 0.00000271;
+
+  // iPhone'da dokunmatik seçimleri tek noktadan yakala.
+  function sayiyaCevir(deger) {
+    const s = String(deger ?? '').trim().replace(/\\s/g, '');
+    if (!s) return NaN;
+    if (s.includes(',')) return Number(s.replace(/\\./g, '').replace(',', '.'));
+    return Number(s);
+  }
+
+  document.addEventListener('click', function (event) {
+    const button = event.target.closest('button[data-action]');
+    if (!button) return;
+    event.preventDefault();
+    const action = button.dataset.action;
+    const value = button.dataset.value;
+    if (action === 'tip') setBobinTipi(value);
+    else if (action === 'step-ic') stepIcCap(Number(value));
+    else if (action === 'ic-preset') setIcCap(Number(value));
+    else if (action === 'step-dis') stepDisCap(Number(value));
+    else if (action === 'gen-preset') setGenislikPreset(Number(value));
+    else if (action === 'step-gen') stepGenislik(Number(value));
+    else if (action === 'reset') sifirla();
+  }, { passive: false });
+
+  document.addEventListener('input', function (event) {
+    const input = event.target;
+    if (input.id === 'icCap') onIcCapInput();
+    else if (input.id === 'genislik') onGenislikInput();
+    else if (input.id === 'disCap') hesapla();
+  });
+
+  // Kantar kalibrasyonuna göre sarım & kaplama doluluk faktörleri
+  const BOBIN_TIPLERI = {
+    boyali: { ad: "Boyalı", faktor: 0.955, yuzde: "%95,5", btnId: "btnTipBoyali" },
+    astar:  { ad: "Astar Boyalı", faktor: 0.973, yuzde: "%97,3", btnId: "btnTipAstar" },
+    ham:    { ad: "Ham Alüminyum", faktor: 0.990, yuzde: "%99,0", btnId: "btnTipHam" }
+  };
+
+  let aktifTip = "boyali";
+
+
+  function setBobinTipi(tipKey) {
+    aktifTip = tipKey;
+    Object.keys(BOBIN_TIPLERI).forEach(key => {
+      const btn = document.getElementById(BOBIN_TIPLERI[key].btnId);
+      btn.classList.toggle('active-selection', key === tipKey);
+    });
+    const secili = BOBIN_TIPLERI[tipKey];
+    document.getElementById('seciliTipEtiket').textContent = secili.ad;
+    document.getElementById('katsayiBilgi').textContent = `Sarım / Kaplama Doluluk Faktörü: ${secili.yuzde}`;
+    hesapla();
+  }
+
+  function updateIcCapHighlight(val) {
+    const num = sayiyaCevir(val);
+    document.getElementById('btnIc540').classList.toggle('active-selection', num === 540);
+  }
+
+  function setIcCap(val) {
+    document.getElementById('icCap').value = val;
+    updateIcCapHighlight(val);
+    hesapla();
+  }
+
+  function stepIcCap(delta) {
+    const input = document.getElementById('icCap');
+    const current = sayiyaCevir(input.value) || 0;
+    const nextVal = Math.max(0, Math.round((current + delta) * 100) / 100);
+    input.value = nextVal;
+    updateIcCapHighlight(nextVal);
+    hesapla();
+  }
+
+  function onIcCapInput() {
+    const val = document.getElementById('icCap').value;
+    updateIcCapHighlight(val);
+    hesapla();
+  }
+
+  function stepDisCap(delta) {
+    const input = document.getElementById('disCap');
+    const current = sayiyaCevir(input.value) || 0;
+    const nextVal = Math.max(0, Math.round((current + delta) * 100) / 100);
+    input.value = nextVal;
+    hesapla();
+  }
+
+  function updateGenislikHighlight(val) {
+    const num = sayiyaCevir(val);
+    const btn1255 = document.getElementById('btnGen1255');
+    const btn1510 = document.getElementById('btnGen1510');
+    const boxGen = document.getElementById('genislikBox');
+
+    btn1255.classList.remove('active-selection');
+    btn1510.classList.remove('active-selection');
+    boxGen.classList.remove('active-selection');
+
+    if (num === 1255) {
+      btn1255.classList.add('active-selection');
+    } else if (num === 1510) {
+      btn1510.classList.add('active-selection');
+    } else if (val !== "" && !isNaN(num) && num > 0) {
+      boxGen.classList.add('active-selection');
+    }
+  }
+
+  function setGenislikPreset(val) {
+    document.getElementById('genislik').value = val;
+    updateGenislikHighlight(val);
+    hesapla();
+  }
+
+  function stepGenislik(delta) {
+    const input = document.getElementById('genislik');
+    const current = sayiyaCevir(input.value) || 0;
+    const nextVal = Math.max(0, Math.round((current + delta) * 100) / 100);
+    input.value = nextVal;
+    updateGenislikHighlight(nextVal);
+    hesapla();
+  }
+
+  function onGenislikInput() {
+    const val = document.getElementById('genislik').value;
+    updateGenislikHighlight(val);
+    hesapla();
+  }
+
+  function sifirla() {
+    setBobinTipi('boyali');
+    document.getElementById('icCap').value = 540;
+    document.getElementById('disCap').value = 1100;
+    document.getElementById('genislik').value = 1510;
+    updateIcCapHighlight(540);
+    updateGenislikHighlight(1510);
+    hesapla();
+  }
+
+  function hesapla() {
+    const icInput = document.getElementById('icCap');
+    const disInput = document.getElementById('disCap');
+    const genInput = document.getElementById('genislik');
+    const hata = document.getElementById('hesapHata');
+
+    const ic = sayiyaCevir(icInput.value);
+    const dis = sayiyaCevir(disInput.value);
+    const gen = sayiyaCevir(genInput.value);
+    const faktor = BOBIN_TIPLERI[aktifTip].faktor;
+
+    const hataMesaji = (!icInput.value || !disInput.value || !genInput.value)
+      ? 'Lütfen tüm ölçü alanlarını doldurun.'
+      : (!Number.isFinite(ic) || !Number.isFinite(dis) || !Number.isFinite(gen) || ic < 0 || dis < 0 || gen <= 0)
+        ? 'Ölçüler geçerli olmalı; genişlik sıfırdan büyük olmalıdır.'
+        : (dis <= ic)
+          ? 'Dış çap, kor çapından büyük olmalıdır.'
+          : '';
+
+    if (hataMesaji) {
+      hata.textContent = hataMesaji;
+      hata.style.display = 'block';
+      document.getElementById('agirlik').textContent = '—';
+      return;
+    }
+
+    hata.textContent = '';
+    hata.style.display = 'none';
+
+    // Kalibrasyonlu hesap: yoğunluk × (π × genişlik / 4) × (dış çap² − kor çapı²) × doluluk faktörü.
+    // 0.00000271, alüminyum yoğunluğunun kg/mm³ cinsinden karşılığıdır.
+    const hamTeorik = ALUMINYUM_YOGUNLUK * (3.14 * gen / 4) * ((dis * dis) - (ic * ic));
+    const sonuc = hamTeorik * faktor;
+
+    document.getElementById('agirlik').textContent = sonuc.toLocaleString('tr-TR', {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+  }
+
+  setBobinTipi('boyali');
+  updateIcCapHighlight(540);
+  updateGenislikHighlight(1510);
+  hesapla();
+</script>
+
+
+</body></html>
